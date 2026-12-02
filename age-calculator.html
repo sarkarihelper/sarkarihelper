@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Age Calculator — Age as on Cut-Off Date | SarkariHelper</title>
+  <meta name="description" content="Calculate your exact age in years, months and days as on any government exam cut-off date, see total months, weeks and days, your next birthday, and instantly check the minimum and maximum age eligibility for UPSC, SSC and IBPS. Free and fully in your browser.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="Exam Age Calculator — Age as on Cut-Off Date | SarkariHelper">
+  <meta property="og:description" content="Calculate your exact age in years, months and days as on any government exam cut-off date, see total months, weeks and days, your next birthday, and instantly check the minimum and maximum age eligibility for UPSC, SSC and IBPS. Free and fully in your browser.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right is-current">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html" class="is-active">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Exact age · eligibility · next birthday</p>
+        <h1>Exam age calculator (as on cut-off date)</h1>
+        <p>
+          Every notification fixes an “age as on” date — 01 August 2026, 01 January 2027, or the last date of the
+          application window. Enter your date of birth and that cut-off date to see your exact age in years, months and
+          days, your totals in months, weeks and days, and whether you fall inside a minimum and maximum age limit.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Your age on the cut-off date</h2>
+            <p>Dates are calculated on your device — nothing is uploaded, stored or logged.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="dobInput">Date of birth</label>
+              <div class="control">
+                <input id="dobInput" type="date" min="1900-01-01" max="2100-12-31" autocomplete="bday">
+              </div>
+            </div>
+            <div class="field">
+              <label for="asOnInput">Age as on date</label>
+              <div class="control">
+                <input id="asOnInput" type="date" min="1900-01-01" max="2100-12-31">
+              </div>
+            </div>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Quick cut-off dates</h3>
+              <span class="target-live" id="cutoffLive">Today</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Cut-off date presets">
+              <button class="preset is-active" type="button" data-date="today">Today</button>
+              <button class="preset" type="button" data-date="2026-08-01">UPSC · 01 Aug 2026</button>
+              <button class="preset" type="button" data-date="2026-08-01">SSC · 01 Aug 2026</button>
+              <button class="preset" type="button" data-date="2026-07-01">IBPS · 01 Jul 2026</button>
+            </div>
+            <p class="hint">
+              Presets only fill the date field. Each cycle sets its own cut-off (often 01 January or 01 August), so copy
+              the exact date from the notification you are applying under.
+            </p>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Minimum / maximum age check</h3>
+              <span class="target-live" id="limitLive">18 – 27 years</span>
+            </div>
+
+            <div class="check-row">
+              <input id="eligibilityToggle" type="checkbox" checked>
+              <label for="eligibilityToggle">
+                <b>Check my age against the exam limit</b>
+                <span class="hint">Uncheck to see only the age breakdown.</span>
+              </label>
+            </div>
+
+            <div class="field-grid" id="limitFields">
+              <div class="field">
+                <label for="minAgeInput">Minimum age (years)</label>
+                <div class="control">
+                  <input id="minAgeInput" type="number" inputmode="numeric" min="0" max="99" step="1" value="18">
+                </div>
+              </div>
+              <div class="field">
+                <label for="maxAgeInput">Maximum age (years)</label>
+                <div class="control">
+                  <input id="maxAgeInput" type="number" inputmode="numeric" min="0" max="99" step="1" value="27">
+                </div>
+              </div>
+            </div>
+
+            <div class="preset-row" id="maxPresets" role="group" aria-label="Maximum age presets">
+              <button class="preset is-active" type="button" data-max="27">Max 27</button>
+              <button class="preset" type="button" data-max="30">Max 30</button>
+              <button class="preset" type="button" data-max="32">Max 32</button>
+            </div>
+
+            <p class="hint">
+              Completing years on the cut-off date are compared with these two numbers. Category relaxations (OBC, SC, ST,
+              PwBD, ex-servicemen) are added by the exam body and are not applied here.
+            </p>
+          </div>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="results" id="results" hidden>
+            <div class="age-hero">
+              <strong id="ageText">—</strong>
+              <span id="ageSubText"></span>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat"><span>Total months</span><b id="totalMonths">—</b></div>
+              <div class="stat"><span>Total weeks</span><b id="totalWeeks">—</b></div>
+              <div class="stat"><span>Total days</span><b id="totalDays">—</b></div>
+              <div class="stat"><span>Completed years</span><b id="completedYears">—</b></div>
+            </div>
+
+            <p class="result-meta" id="birthdayText"></p>
+
+            <div class="verdict" id="verdict" hidden>
+              <div>
+                <strong id="verdictTitle">—</strong>
+                <span id="verdictDetail"></span>
+              </div>
+            </div>
+
+            <p class="hint center">Calculated locally in your browser — your date of birth never leaves this device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">How exam bodies count age — and where candidates go wrong</h2>
+        <p class="section-sub">
+          Age is rarely “years since birthday”. Notifications fix a cut-off date and count the years completed on that
+          date, so a single day can change your eligibility.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Find the exact cut-off date</h3>
+            <p>Look for the line “age as on” in the notification — usually 01 January or 01 August of the exam year, sometimes the closing date of applications. That single date decides every age calculation.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Copy your date of birth from your matriculation certificate</h3>
+            <p>Use the date printed on the 10th certificate, not the one in your memory. At document verification the certificate is what the board checks, and a mismatch is treated as wrong information.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Compare completed years, not the month count</h3>
+            <p>A candidate who turns 28 on 02 August is still 27 on a 01 August cut-off and remains eligible. Always match the “completed years” figure here against the limit.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Add your category relaxation</h3>
+            <p>OBC, SC, ST, PwBD and ex-servicemen get extra years on the upper limit — 3 years for OBC, 5 for SC/ST in most central exams. Add that to the maximum age before comparing.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>Typical age windows for popular exams — always confirm in the current notification</caption>
+            <thead>
+              <tr>
+                <th scope="col">Exam</th>
+                <th scope="col">Usual age window</th>
+                <th scope="col">Cut-off style</th>
+                <th scope="col">Common relaxation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">UPSC Civil Services</th>
+                <td>21 – 32 years</td>
+                <td>01 August of the exam year</td>
+                <td>OBC +3, SC/ST +5 years</td>
+              </tr>
+              <tr>
+                <th scope="row">SSC CGL / CHSL</th>
+                <td>18 – 27 / 32 years</td>
+                <td>01 August of the exam year</td>
+                <td>OBC +3, SC/ST +5 years</td>
+              </tr>
+              <tr>
+                <th scope="row">IBPS PO / SBI PO</th>
+                <td>20 – 30 years</td>
+                <td>01 August or 01 July</td>
+                <td>OBC +3, SC/ST +5 years</td>
+              </tr>
+              <tr>
+                <th scope="row">Railway RRB NTPC</th>
+                <td>18 – 33 years</td>
+                <td>01 January or 01 July</td>
+                <td>OBC +3, SC/ST +5 years</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>Upper age limit vs date of birth</strong></p>
+          <p>
+            Portals usually validate the date of birth itself, not the age you type. If your eligibility depends on the
+            cut-off, keep a screenshot of the notification line that fixes the date — it is the fastest answer if a
+            verification desk questions your age.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Nothing is stored</strong></p>
+          <p>
+            The date of birth and cut-off date stay in this tab. No request leaves your browser, so the calculation works
+            offline once the page has loaded, and your personal dates are never kept on a server.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> age limits, relaxations and cut-off dates change between cycles. SarkariHelper is an
+          independent utility and is not affiliated with UPSC, SSC, IBPS, SBI, RRB or any government body — always read
+          the official notification before applying.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="age-calculator.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

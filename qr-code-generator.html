@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free QR Code Generator — PNG Download, No Watermark | SarkariHelper</title>
+  <meta name="description" content="Create a crisp, watermark-free QR code for a link, text, phone number or UPI payment request. Choose 200, 300 or 500 px, pick your own colours, preview it live and download a PNG — generated entirely in your browser.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="Free QR Code Generator — PNG Download, No Watermark | SarkariHelper">
+  <meta property="og:description" content="Create a crisp, watermark-free QR code for a link, text, phone number or UPI payment request. Choose 200, 300 or 500 px, pick your own colours, preview it live and download a PNG — generated entirely in your browser.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right is-current">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html" class="is-active">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Links · text · phone · UPI</p>
+        <h1>QR code generator</h1>
+        <p>
+          Paste a link, a phone number, a short message or a UPI payment request and the QR code is drawn instantly in
+          this tab. Pick the size the poster or form needs, set your own colours, then download a PNG with no watermark
+          and no expiry — the code belongs to you and keeps working forever.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Your QR code</h2>
+            <p>Live preview · nothing is uploaded, ever.</p>
+          </div>
+
+          <div class="field">
+            <label for="qrText">Link, text or number</label>
+            <div class="control">
+              <input id="qrText" type="text" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="https://sarkarihelper.in">
+            </div>
+          </div>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Size</h3>
+              <span class="target-live" id="sizeLive">300 × 300 px</span>
+            </div>
+            <div class="segmented" role="group" aria-label="QR code size">
+              <button type="button" data-size="200" aria-pressed="false">200 × 200</button>
+              <button type="button" data-size="300" class="is-active" aria-pressed="true">300 × 300</button>
+              <button type="button" data-size="500" aria-pressed="false">500 × 500</button>
+            </div>
+
+            <div class="swatch-row">
+              <label class="swatch" for="fgColor">
+                <input id="fgColor" type="color" value="#000000">
+                <span>Foreground</span>
+              </label>
+              <label class="swatch" for="bgColor">
+                <input id="bgColor" type="color" value="#ffffff">
+                <span>Background</span>
+              </label>
+            </div>
+
+            <p class="hint">
+              Examples: <code>https://sarkarihelper.in</code> · <code>tel:+919876543210</code> ·
+              <code>upi://pay?pa=name@bank&amp;pn=Your Name</code> · any plain text up to 1200 characters.
+            </p>
+          </div>
+
+          <div class="qr-stage">
+            <canvas id="qrCanvas" width="300" height="300" aria-label="QR code preview"></canvas>
+            <p class="empty-note" id="qrEmpty">Type a link or message above and the QR code appears here.</p>
+          </div>
+
+          <p class="result-meta" id="qrMeta">—</p>
+
+          <div class="actions">
+            <a class="btn btn-primary" id="downloadBtn" download="sarkarihelper-qr.png">Download QR (.png)</a>
+            <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+          </div>
+          <p class="hint center">Generated in your browser — no account, no expiry, no watermark.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">QR codes that actually scan</h2>
+        <p class="section-sub">
+          A QR code fails for two reasons: too little contrast, or the wrong prefix in the text. Both are easy to avoid
+          before you print.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Keep dark on light</h3>
+            <p>Black modules on white is the most reliable combination. If you change colours, keep the foreground clearly darker than the background — inverted codes fail on most phone scanners.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Start links with https://</h3>
+            <p>Without a scheme, phones treat the code as plain text and show a message instead of opening the site. Type the full address, including <code>https://</code>.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Use the right prefix for phone and UPI</h3>
+            <p><code>tel:</code> makes a call, <code>sms:</code> opens a message, and <code>upi://pay?pa=…&amp;pn=…</code> opens a payment app with your details already filled in.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Print large, scan small</h3>
+            <p>For a notice board, 500 px printed at 5 cm wide scans from a metre away. Never stretch a 200 px code to poster size — the modules blur and scanners give up.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>What each size is good for</caption>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Best for</th>
+                <th scope="col">Scans from</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">200 × 200 px</th>
+                <td>Email footers, form fields, small labels</td>
+                <td>Arm’s length</td>
+              </tr>
+              <tr>
+                <th scope="row">300 × 300 px</th>
+                <td>Letters, receipts, counter displays</td>
+                <td>About half a metre</td>
+              </tr>
+              <tr>
+                <th scope="row">500 × 500 px</th>
+                <td>Notice boards, posters, print handouts</td>
+                <td>One metre or more</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>Test the download, not the preview</strong></p>
+          <p>
+            The preview is scaled to fit the card. After downloading, open the PNG and scan it from your screen once — that
+            confirms the exact file you are about to print or share.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Nothing is stored, nothing expires</strong></p>
+          <p>
+            The code is drawn from your text in this tab, so no record of the link is kept and no redirect service sits in
+            between. The PNG keeps working as long as the link inside it does.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> never scan a QR code from an unknown sticker on a payment machine, and never approve a UPI
+          request you did not expect — a “collect” request takes money from your account. SarkariHelper generates codes and
+          does not process any payment.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
+  <script src="qr-code-generator.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

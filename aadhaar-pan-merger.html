@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aadhaar &amp; PAN Front-Back Merger — One JPG or A4 PDF | SarkariHelper</title>
+  <meta name="description" content="Merge the front and back photo of your Aadhaar, PAN, Voter ID or driving licence into one clean JPG or single-page A4 PDF for KYC and exam portals. Free, private, no watermark.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="Aadhaar &amp; PAN Front-Back Merger — One JPG or A4 PDF | SarkariHelper">
+  <meta property="og:description" content="Merge the front and back photo of your Aadhaar, PAN, Voter ID or driving licence into one clean JPG or single-page A4 PDF for KYC and exam portals. Free, private, no watermark.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html" class="is-active">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Front + back on one page</p>
+        <h1>Aadhaar &amp; PAN front-back merger</h1>
+        <p>
+          Most KYC forms have a single box for an ID proof, but your card has two sides. Add both photos here and get one
+          tidy JPG or a single-page A4 PDF with the front on top and the back below it — no app, no upload, no watermark.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Merge the two sides</h2>
+            <p>JPG, PNG or WebP · both sides on one clean page · nothing is uploaded, ever.</p>
+          </div>
+
+          <div class="pick-grid">
+            <label class="pick" id="frontPick" for="frontInput">
+              <input id="frontInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+              <img class="pick-img" id="frontImg" alt="Preview of the front side" hidden>
+              <span class="pick-empty" id="frontEmpty">
+                <span class="pick-icon" aria-hidden="true">+</span>
+                <b>Front side</b>
+                <span>Tap to choose image</span>
+              </span>
+              <span class="pick-tag">Front</span>
+            </label>
+
+            <label class="pick" id="backPick" for="backInput">
+              <input id="backInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+              <img class="pick-img" id="backImg" alt="Preview of the back side" hidden>
+              <span class="pick-empty" id="backEmpty">
+                <span class="pick-icon" aria-hidden="true">+</span>
+                <b>Back side</b>
+                <span>Tap to choose image</span>
+              </span>
+              <span class="pick-tag">Back</span>
+            </label>
+          </div>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+          <p class="hint">Photograph both sides flat, in daylight, with all four corners inside the frame. Tap a box again to replace an image.</p>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Settings</h3>
+              <span class="target-live" id="settingsLive">Aadhaar card</span>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="docSelect">Document</label>
+                <div class="control">
+                  <select id="docSelect">
+                    <option value="aadhaar" selected>Aadhaar card</option>
+                    <option value="pan">PAN card</option>
+                    <option value="voter">Voter ID</option>
+                    <option value="dl">Driving licence</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="kbSelect">JPG size limit</label>
+                <div class="control">
+                  <select id="kbSelect">
+                    <option value="none">No limit · best quality</option>
+                    <option value="100">100 KB</option>
+                    <option value="200" selected>200 KB</option>
+                    <option value="500">500 KB</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <p class="field-label">Layout</p>
+            <div class="segmented" id="layoutGroup" role="group" aria-label="Card layout">
+              <button type="button" data-layout="vertical" class="is-active" aria-pressed="true">Top &amp; bottom</button>
+              <button type="button" data-layout="horizontal" aria-pressed="false">Side by side</button>
+            </div>
+
+            <p class="field-label">Canvas</p>
+            <div class="segmented" id="canvasGroup" role="group" aria-label="Output canvas">
+              <button type="button" data-canvas="card" class="is-active" aria-pressed="true">Tight card</button>
+              <button type="button" data-canvas="a4" aria-pressed="false">White A4 page</button>
+            </div>
+
+            <div class="check-row">
+              <input id="labelCheck" type="checkbox" checked>
+              <label for="labelCheck">
+                <b>Add “Front side” and “Back side” labels</b>
+                <span class="hint">Small captions above each card, so a verification desk can tell which side is which.</span>
+              </label>
+            </div>
+
+            <p class="hint">
+              The A4 PDF always uses a full white A4 page with a comfortable margin — a portal that asks for A4 gets the
+              size it expects. The JPG follows the canvas option above.
+            </p>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Live preview</h3>
+              <span class="target-live" id="previewMeta">Waiting for images</span>
+            </div>
+            <div class="pp-live">
+              <canvas id="preview" width="1240" height="1754" aria-label="Preview of the merged front and back document"></canvas>
+            </div>
+            <p class="hint">The preview updates as you add images and change settings. Nothing is generated until you download.</p>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="jpgBtn" type="button" disabled>Download JPG</button>
+            <button class="btn btn-ghost" id="pdfBtn" type="button" disabled>Download A4 PDF</button>
+          </div>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Preparing…</span></p>
+
+          <p class="result-meta" id="resultMeta" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">One ID proof, both sides, one page</h2>
+        <p class="section-sub">
+          KYC forms, bank accounts, scholarships and exam portals often allow exactly one upload for identity proof.
+          Merging the two sides yourself is faster than a photo studio and keeps the number readable.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Photograph flat and straight</h3>
+            <p>Place the card on a plain table and shoot from directly above. Avoid a shadow from your phone and keep all four corners visible — cropping happens on the portal, not here.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Put the front on top</h3>
+            <p>The front side carries your photo and name, so it belongs first. Top-and-bottom is the layout most forms and verification desks expect for a single ID.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Use labels when the form is strict</h3>
+            <p>A small “Front side” and “Back side” caption removes any doubt. Turn labels off only when the portal has its own instruction about how the image must look.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Match the KB limit</h3>
+            <p>Pick 100 KB only for a photo field. For a document upload, 200 KB keeps the address and the last four digits sharp; 500 KB is safe for printing.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>Choosing the output — typical requirements, always check your own form</caption>
+            <thead>
+              <tr>
+                <th scope="col">Where it is going</th>
+                <th scope="col">Output</th>
+                <th scope="col">Suggested setting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Bank / KYC upload box</th>
+                <td>JPG, 100–200 KB</td>
+                <td>Tight card · top &amp; bottom · labels on</td>
+              </tr>
+              <tr>
+                <th scope="row">Exam form ID proof (PDF only)</th>
+                <td>Single-page A4 PDF</td>
+                <td>White A4 page · top &amp; bottom · labels on</td>
+              </tr>
+              <tr>
+                <th scope="row">Printing a photocopy</th>
+                <td>PDF or JPG, 500 KB</td>
+                <td>White A4 page · side by side</td>
+              </tr>
+              <tr>
+                <th scope="row">WhatsApp to an agent</th>
+                <td>JPG, any size</td>
+                <td>Tight card · no limit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>Which side is which?</strong></p>
+          <p>
+            On an Aadhaar card the front is the side with your photo, name, date of birth and Aadhaar number; the back
+            carries the address and QR code. A PAN card has the photo and permanent account number on the front, and the
+            father’s name plus signature on the back.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Your ID never leaves your phone</strong></p>
+          <p>
+            Both images are drawn onto a canvas in this tab and the PDF is assembled with pdf-lib on your own device.
+            There is no upload step, no account and no copy kept anywhere — which matters for a document that carries
+            your Aadhaar number.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> some portals object to a merged ID and want each side uploaded separately, and a few
+          require the image to be under a specific pixel size. SarkariHelper is an independent utility and is not
+          affiliated with UIDAI, NSDL, the Election Commission or any government body — follow the official instructions
+          for the form you are filling.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="aadhaar-pan-merger.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

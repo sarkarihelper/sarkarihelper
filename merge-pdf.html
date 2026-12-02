@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merge PDF Files into One — Combine Marksheets Online | SarkariHelper</title>
+  <meta name="description" content="Combine two or more PDFs into a single document for an exam portal, free and fully in your browser. Reorder files, see page counts, then download the merged PDF — no upload, no watermark.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="Merge PDF Files into One — Combine Marksheets Online | SarkariHelper">
+  <meta property="og:description" content="Combine two or more PDFs into a single document for an exam portal, free and fully in your browser. Reorder files, see page counts, then download the merged PDF — no upload, no watermark.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html" class="is-active">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Multiple PDFs → one file</p>
+        <h1>Merge PDF files into one</h1>
+        <p>
+          Many forms want a single PDF containing your 10th marksheet, 12th marksheet and degree certificate. Add the
+          files here, put them in the order the notification lists, and the browser will join them — the originals never
+          leave your device and the pages are copied, not re-compressed.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Combine your PDFs</h2>
+            <p>Up to 12 files · 120 pages in total · nothing is uploaded, ever.</p>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+            <span class="dz-icon" aria-hidden="true">↑</span>
+            <span class="dz-title">Drag &amp; drop your PDFs here</span>
+            <span class="dz-sub">or tap to browse — select every document at once</span>
+            <span class="dz-cta">Choose PDFs</span>
+          </label>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Files in merge order</h3>
+              <span class="target-live" id="mergeLive">0 files</span>
+            </div>
+
+            <ul class="file-list" id="fileList" aria-label="PDFs in merge order"></ul>
+
+            <p class="empty-note" id="emptyNote">
+              Nothing added yet. Start with the 10th marksheet, then the 12th, then graduation — this list becomes the
+              page order of the merged PDF.
+            </p>
+
+            <p class="hint">Use ↑ and ↓ to change the order and ✕ to remove a file. Page counts come from the PDFs themselves.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="mergeBtn" type="button" disabled>Merge PDFs</button>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Merging…</span></p>
+
+          <div class="results" id="results" hidden>
+            <p class="result-meta" id="resultMeta"></p>
+
+            <div class="actions">
+              <a class="btn btn-primary" id="downloadBtn" download>Download merged PDF</a>
+              <button class="btn btn-ghost" id="resetBtn" type="button">Start over</button>
+            </div>
+            <p class="hint center">Saved straight to your device — nothing was sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">Merge documents in the order the form expects</h2>
+        <p class="section-sub">
+          A merged PDF is read front to back, so a wrong order looks like a missing document. These four steps match how
+          most notifications and verification desks expect a bundle to be arranged.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Follow the notification’s list</h3>
+            <p>Most forms list documents in a fixed sequence — matriculation, intermediate, graduation, then category certificates. Build the PDF in exactly that sequence.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>One document, one file</h3>
+            <p>Keep each certificate as its own PDF before merging. That way you can remove or replace a single document without rebuilding the whole bundle.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Compress first, merge second</h3>
+            <p>Merging copies pages as they are, so large scans stay large. Run each PDF through the compressor, then combine the smaller files for a bundle the portal will accept.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Check the page count</h3>
+            <p>After merging, confirm the total pages match the number of documents you added. A missing page usually means a file had a blank page, not that the merge failed.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>Typical document order for a combined upload — always follow your own notification</caption>
+            <thead>
+              <tr>
+                <th scope="col">Position</th>
+                <th scope="col">Document</th>
+                <th scope="col">Page count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>10th / matriculation marksheet</td>
+                <td>1–2</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>12th / intermediate marksheet</td>
+                <td>1–2</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>Graduation marksheets or degree</td>
+                <td>2–6</td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>Caste / EWS / income certificate</td>
+                <td>1–2</td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>Photo ID and signature page</td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>Password-protected PDFs cannot be merged</strong></p>
+          <p>
+            A locked PDF has to be unlocked before its pages can be copied. Open it in your PDF reader, remove the
+            password with the document owner’s permission, save a fresh copy and add that file here.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Original quality is kept</strong></p>
+          <p>
+            pdf-lib copies each page into the new document instead of rasterising it, so signatures, stamps and
+            selectable text stay exactly as they were. Merging usually produces a file close to the combined size of the
+            originals.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> some portals accept only a single PDF up to 2 MB, while others want separate uploads for
+          each document. SarkariHelper is an independent utility and is not affiliated with SSC, UPSC, IBPS, SBI, RRB or
+          any government body — check the official instructions before you submit.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="merge-pdf.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

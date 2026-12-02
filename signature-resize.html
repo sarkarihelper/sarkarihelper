@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Signature Resize to 20KB — SarkariHelper</title>
+  <meta name="description" content="Resize and compress a scanned or mobile-clicked signature to Indian exam rules — SSC 140 × 60 px, 10–20 KB. Auto-clean a grey paper background. Runs fully in your browser, no upload.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="Exam Signature Resize to 20KB — SarkariHelper">
+  <meta property="og:description" content="Resize and compress a scanned or mobile-clicked signature to Indian exam rules — SSC 140 × 60 px, 10–20 KB. Auto-clean a grey paper background. Runs fully in your browser, no upload.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html" class="is-active">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">140 × 60 px · 10–20 KB · No upload</p>
+        <h1>Resize &amp; compress your signature to exam rules</h1>
+        <p>
+          Most Indian portals want a 140 × 60 px signature between 10 KB and 20 KB. Pick your exam preset, clean up a
+          grey phone photo, and download a JPG that passes the upload check — all on your own device.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Signature resizer</h2>
+            <p>JPG output · nothing is uploaded, ever.</p>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <span class="dz-icon" aria-hidden="true">↑</span>
+            <span class="dz-title">Drag &amp; drop your signature here</span>
+            <span class="dz-sub">or tap to browse — a phone photo or a scan, up to 25 MB</span>
+            <span class="dz-cta">Choose signature</span>
+          </label>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Exam signature presets</h3>
+              <span class="target-live" id="presetLive">SSC signature</span>
+            </div>
+            <div class="preset-grid" role="group" aria-label="Exam signature presets">
+              <button class="preset-card is-active" type="button" data-w="140" data-h="60" data-kb="20" data-name="SSC signature">
+                <b>SSC Signature</b>
+                <span>140 × 60 px · max 20 KB</span>
+              </button>
+              <button class="preset-card" type="button" data-w="140" data-h="60" data-kb="20" data-name="IBPS / SBI signature">
+                <b>IBPS / SBI Signature</b>
+                <span>140 × 60 px · max 20 KB</span>
+              </button>
+              <button class="preset-card" type="button" data-w="350" data-h="350" data-kb="300" data-name="UPSC signature">
+                <b>UPSC Signature</b>
+                <span>350 × 350 px · max 300 KB</span>
+              </button>
+              <button class="preset-card" type="button" data-w="160" data-h="80" data-kb="30" data-name="Railway RRB signature">
+                <b>Railway RRB Signature</b>
+                <span>160 × 80 px · max 30 KB</span>
+              </button>
+              <button class="preset-card" type="button" data-w="400" data-h="200" data-kb="60" data-name="PAN card signature">
+                <b>PAN Card Signature</b>
+                <span>400 × 200 px · max 60 KB</span>
+              </button>
+            </div>
+            <p class="hint">A preset fills the width, height and KB limit together. Confirm all three in your notification.</p>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Dimensions &amp; file size</h3>
+              <span class="target-live" id="dimLive">140 × 60 px</span>
+            </div>
+
+            <div class="field-grid cols-3">
+              <div class="field">
+                <label for="widthInput">Width</label>
+                <div class="control">
+                  <input id="widthInput" type="number" inputmode="numeric" min="10" max="3000" step="1" value="140">
+                  <span class="suffix">px</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="heightInput">Height</label>
+                <div class="control">
+                  <input id="heightInput" type="number" inputmode="numeric" min="10" max="3000" step="1" value="60">
+                  <span class="suffix">px</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="targetKB">Max size</label>
+                <div class="control">
+                  <input id="targetKB" type="number" inputmode="numeric" min="5" max="2000" step="1" value="20">
+                  <span class="suffix">KB</span>
+                </div>
+              </div>
+            </div>
+            <p class="hint">Most portals reject a signature below 10 KB as well, so the JPG is padded up to 10 KB whenever your target is higher.</p>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Signature cleanup</h3>
+              <span class="target-live" id="cleanLive">On</span>
+            </div>
+
+            <div class="check-row">
+              <input id="enhanceToggle" type="checkbox" checked>
+              <label for="enhanceToggle">
+                <b>Auto-clean white background &amp; high contrast</b>
+                <span class="hint">Turns greyish phone-camera paper clean white and darkens blue or black ink, so the upload looks like a proper scanner output.</span>
+              </label>
+            </div>
+            <p class="hint">Leave it on for phone photos. Turn it off if you already have a clean scan and want the ink to stay exactly as it is.</p>
+          </div>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Preparing your signature…</span></p>
+
+          <div class="results" id="results" hidden>
+            <div class="preview-grid">
+              <figure class="preview">
+                <div class="preview-stage">
+                  <img id="origPreview" alt="Preview of the original signature photo">
+                </div>
+                <figcaption>
+                  <span class="tag">Original</span>
+                  <strong id="origSize">—</strong>
+                  <span class="dim" id="origDim"></span>
+                </figcaption>
+              </figure>
+              <figure class="preview preview-comp">
+                <div class="preview-stage">
+                  <img id="compPreview" alt="Preview of the resized and cleaned signature">
+                </div>
+                <figcaption>
+                  <span class="tag tag-green">Final</span>
+                  <strong id="compSize">—</strong>
+                  <span class="dim" id="compDim"></span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <p class="result-meta" id="resultMeta"></p>
+
+            <div class="actions">
+              <a class="btn btn-primary" id="downloadBtn" download>Download signature (.jpg)</a>
+              <button class="btn btn-ghost" id="resetBtn" type="button">Choose another signature</button>
+            </div>
+            <p class="hint center">Saved straight to your device — nothing was sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">How to photograph a signature that passes the upload check</h2>
+        <p class="section-sub">
+          Signature uploads are rejected far more often than photos — usually because the paper is grey, the ink is
+          faint, or the crop is too loose. Four habits fix almost every rejection.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Sign on white, unruled paper</h3>
+            <p>Use a plain A4 sheet with no lines, no grid and no printed text behind the ink. A black or blue ballpoint pen gives the cleanest, darkest stroke.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Shoot straight down in daylight</h3>
+            <p>Lay the paper flat near a window, hold the phone parallel to it and take the picture without flash. Your own shadow and flash glare are what turn paper grey.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Crop close to the ink</h3>
+            <p>Keep a small even margin around the signature and match the shape your portal wants — 140 × 60 is a wide rectangle, so a tall phone photo needs cropping, not squeezing.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Turn on auto-clean</h3>
+            <p>If the paper still looks grey, keep “Auto-clean white background” ticked. It whitens the paper and darkens the ink in the browser before the JPG is written.</p>
+          </article>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>Check three numbers before you upload.</strong></p>
+          <p>
+            Width, height and file size. Most portals ask for 140 × 60 px between 10 KB and 20 KB, and the size must be
+            above the minimum as well as below the maximum — a 6 KB signature can be rejected just like a 40 KB one.
+            The result box above shows the exact KB size so you can confirm both ends of the range.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> signature rules differ by exam and change between cycles. SarkariHelper is an
+          independent utility and is not affiliated with SSC, UPSC, IBPS, SBI, RRB or any government body — always
+          verify the dimensions, format and KB range in the official notification before applying.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="signature-resize.js?v=5" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

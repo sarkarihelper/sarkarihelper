@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JPG to PDF Converter — Merge Marksheets into One PDF | SarkariHelper</title>
+  <meta name="description" content="Combine multiple JPG, PNG or WebP marksheets and certificates into one clean A4 PDF, free and fully in your browser. Reorder pages, pick margins and quality, then download — no upload, no watermark.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="JPG to PDF Converter — Merge Marksheets into One PDF | SarkariHelper">
+  <meta property="og:description" content="Combine multiple JPG, PNG or WebP marksheets and certificates into one clean A4 PDF, free and fully in your browser. Reorder pages, pick margins and quality, then download — no upload, no watermark.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html" class="is-active">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">JPG · PNG · WebP → one PDF</p>
+        <h1>JPG to PDF converter</h1>
+        <p>
+          Put your 10th marksheet, 12th marksheet and certificates into a single tidy PDF for an exam portal.
+          Drop the images, drag them into the right order, choose margins and quality — the PDF is built by your
+          own browser, so no document ever leaves your phone or laptop.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Merge images into a PDF</h2>
+            <p>JPG, PNG or WebP · up to 30 pages · nothing is uploaded, ever.</p>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+            <span class="dz-icon" aria-hidden="true">↑</span>
+            <span class="dz-title">Drag &amp; drop your images here</span>
+            <span class="dz-sub">or tap to browse — select every page at once, JPG, PNG or WebP</span>
+            <span class="dz-cta">Choose images</span>
+          </label>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Page order</h3>
+              <span class="target-live" id="fileCountLive">0 images</span>
+            </div>
+
+            <ul class="file-list" id="fileList" aria-label="Images in PDF page order"></ul>
+
+            <p class="empty-note" id="emptyNote">
+              Nothing added yet. Add the 10th marksheet first, then the 12th, then any certificate — this list is the
+              page order of the PDF.
+            </p>
+
+            <p class="hint">Use ↑ and ↓ to change the sequence and ✕ to remove a file. The first image becomes page 1.</p>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>PDF settings</h3>
+              <span class="target-live" id="settingsLive">A4 · Portrait</span>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="pageSizeSelect">Page size</label>
+                <div class="control">
+                  <select id="pageSizeSelect">
+                    <option value="a4" selected>A4 paper</option>
+                    <option value="fit">Fit to image</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="marginSelect">Margin</label>
+                <div class="control" id="marginControl">
+                  <select id="marginSelect">
+                    <option value="none">No margin</option>
+                    <option value="small" selected>Small margin</option>
+                    <option value="normal">Normal margin</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <p class="field-label" id="orientLabel">Orientation</p>
+            <div class="segmented" id="orientGroup" role="group" aria-label="Page orientation">
+              <button type="button" data-orient="portrait" class="is-active" aria-pressed="true">Portrait</button>
+              <button type="button" data-orient="landscape" aria-pressed="false">Landscape</button>
+            </div>
+
+            <div class="range-field">
+              <div class="range-head">
+                <label for="qualityInput">Image quality</label>
+                <span id="qualityLive">78% · Balanced</span>
+              </div>
+              <input id="qualityInput" type="range" min="40" max="95" step="1" value="78">
+            </div>
+
+            <p class="hint" id="settingsHint">
+              Each image is fitted inside the page without stretching. Lower the quality slider if your portal caps the
+              PDF size, for example at 500 KB.
+            </p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="convertBtn" type="button" disabled>Convert to PDF</button>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Building your PDF…</span></p>
+
+          <div class="results" id="results" hidden>
+            <p class="result-meta" id="resultMeta"></p>
+
+            <div class="actions">
+              <a class="btn btn-primary" id="downloadBtn" download>Download PDF</a>
+              <button class="btn btn-ghost" id="resetBtn" type="button">Start over</button>
+            </div>
+            <p class="hint center">Saved straight to your device — nothing was sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">Merge marksheets into one PDF that the portal accepts</h2>
+        <p class="section-sub">
+          Most application forms want one file per document, not six separate photos. These four steps keep the
+          merged PDF small, readable and in the right order.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Photograph flat, in daylight</h3>
+            <p>Place the marksheet on a table and shoot straight down, so the page is a rectangle and not a trapezoid. Shadows and tilted pages are the main reasons a scanned certificate looks unreadable after compression.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Add files in the order the form asks</h3>
+            <p>Notifications usually list documents in a fixed sequence — 10th, 12th, graduation, caste certificate. Add them in that order, then fix any mistake with the arrow buttons before converting.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Keep A4 and a small margin</h3>
+            <p>A4 with a small margin prints correctly at any cyber cafe and leaves room for the printer's unprintable edge. Use “No margin” only when the portal wants the image to fill the whole page.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Drop the quality until it fits</h3>
+            <p>If the portal rejects the file for size, convert again at 65% or 55%. Text on a marksheet usually stays readable well below the default, and the page count never changes.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>Typical upload limits for merged documents — always confirm the exact rule in your official notification</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you are uploading</th>
+                <th scope="col">Usual limit</th>
+                <th scope="col">Suggested setting</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Photo + signature PDF</th>
+                <td>100–500 KB</td>
+                <td>Fit to image · No margin · 60–70%</td>
+              </tr>
+              <tr>
+                <th scope="row">10th &amp; 12th marksheets</th>
+                <td>1–2 MB</td>
+                <td>A4 · Small margin · 75–80%</td>
+              </tr>
+              <tr>
+                <th scope="row">Caste / income / domicile certificate</th>
+                <td>200 KB–1 MB</td>
+                <td>A4 · Small margin · 65–75%</td>
+              </tr>
+              <tr>
+                <th scope="row">Complete document bundle</th>
+                <td>2–5 MB</td>
+                <td>A4 · Small margin · 55–70%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>One file per document, not one file for everything</strong></p>
+          <p>
+            If the form has separate upload boxes for the 10th marksheet and the 12th marksheet, build two small PDFs
+            instead of one big bundle. Separate files are easier to replace if a single document is rejected, and each
+            one stays comfortably under the per-field limit.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Why the PDF stays private</strong></p>
+          <p>
+            The conversion runs with the pdf-lib library inside this page. Your images are read from your device, drawn
+            into a PDF in memory and handed back to you as a download — there is no upload step and no server copy.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> every portal sets its own page size, file limit and naming rule, and these change
+          between cycles. SarkariHelper is an independent utility and is not affiliated with SSC, UPSC, IBPS, SBI, RRB
+          or any government body — check the official notification before you upload.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="jpg-to-pdf.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

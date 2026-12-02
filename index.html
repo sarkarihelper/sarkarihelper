@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SarkariHelper — Compress Photo &amp; Signature to 50KB (Private, No Upload)</title>
+  <meta name="description" content="Free browser-based tool to compress exam photos and signatures to 20KB, 50KB or 100KB for SSC, UPSC, IBPS and RRB forms. 100% private — your files never leave your device.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="SarkariHelper — Compress Photo &amp; Signature to 50KB (Private, No Upload)">
+  <meta property="og:description" content="Free browser-based tool to compress exam photos and signatures to 20KB, 50KB or 100KB for SSC, UPSC, IBPS and RRB forms. 100% private — your files never leave your device.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" class="is-active">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool" class="is-active">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">100% Free · No Login · No Watermark</p>
+        <h1>Compress your exam photo &amp; signature to <span class="accent">50KB</span></h1>
+        <p class="hero-sub">
+          Fit the photo and signature limits of SSC, UPSC, IBPS and Railway forms in seconds.
+          Everything runs inside your browser using HTML5 Canvas — your files are never uploaded to any server.
+        </p>
+        <ul class="hero-chips">
+          <li>Files stay 100% private on your device</li>
+          <li>No sign-up, no email, no watermark</li>
+          <li>Works on mobile and desktop</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Compress Image to 50KB</h2>
+            <p>JPG, PNG or WebP · nothing is uploaded, ever.</p>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <span class="dz-icon" aria-hidden="true">↑</span>
+            <span class="dz-title">Drag &amp; drop your photo or signature here</span>
+            <span class="dz-sub">or tap to browse — JPG, PNG, WebP · up to 25 MB</span>
+            <span class="dz-cta">Choose image</span>
+          </label>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Target file size</h3>
+              <span class="target-live" id="targetLive">50 KB</span>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Target size presets">
+              <button class="preset" type="button" data-kb="20" aria-pressed="false">20 KB</button>
+              <button class="preset is-active" type="button" data-kb="50" aria-pressed="true">50 KB</button>
+              <button class="preset" type="button" data-kb="100" aria-pressed="false">100 KB</button>
+            </div>
+
+            <div class="custom-row">
+              <label for="customKB">Or enter a custom limit</label>
+              <div class="custom-input">
+                <input id="customKB" type="number" inputmode="numeric" min="5" max="2000" step="1" placeholder="35" aria-describedby="customHint">
+                <span>KB</span>
+              </div>
+              <p class="hint" id="customHint">Range 5–2000 KB. Check your exam portal’s exact limit before applying.</p>
+            </div>
+          </div>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Compressing…</span></p>
+
+          <div class="results" id="results" hidden>
+            <div class="preview-grid">
+              <figure class="preview">
+                <img id="origPreview" alt="Preview of the original uploaded image">
+                <figcaption>
+                  <span class="tag">Original</span>
+                  <strong id="origSize">—</strong>
+                  <span class="dim" id="origDim"></span>
+                </figcaption>
+              </figure>
+              <figure class="preview preview-comp">
+                <img id="compPreview" alt="Preview of the compressed image">
+                <figcaption>
+                  <span class="tag tag-green">Compressed</span>
+                  <strong id="compSize">—</strong>
+                  <span class="dim" id="compDim"></span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <p class="result-meta" id="resultMeta"></p>
+
+            <div class="actions">
+              <a class="btn btn-primary" id="downloadBtn" download>Download image (.jpg)</a>
+              <button class="btn btn-ghost" id="resetBtn" type="button">Upload another</button>
+            </div>
+            <p class="hint center">Saved straight to your device — nothing was sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="all-tools">
+      <div class="container">
+        <h2 class="section-title">All SarkariHelper tools</h2>
+        <p class="section-sub">Fourteen tools in one place — every one of them runs inside your browser, with no upload, no login and no watermark.</p>
+
+        <div class="tool-grid">
+          <a class="tool-tile" href="index.html#tool"><span class="tile-icon" aria-hidden="true">KB</span><span><b>Compress to 50KB</b><span class="tip">Any photo or signature, custom KB</span></span></a>
+          <a class="tool-tile" href="resize-image.html"><span class="tile-icon" aria-hidden="true">PX</span><span><b>Resize image</b><span class="tip">Exact pixels, cm or mm</span></span></a>
+          <a class="tool-tile" href="signature-resize.html"><span class="tile-icon" aria-hidden="true">SG</span><span><b>Signature resizer</b><span class="tip">140 × 60 px, white background</span></span></a>
+          <a class="tool-tile" href="passport-photo-maker.html"><span class="tile-icon" aria-hidden="true">PP</span><span><b>Passport photo</b><span class="tip">Print sheet with copies</span></span></a>
+          <a class="tool-tile" href="jpg-to-pdf.html"><span class="tile-icon" aria-hidden="true">J→P</span><span><b>JPG to PDF</b><span class="tip">Photos into one PDF</span></span></a>
+          <a class="tool-tile" href="pdf-to-jpg.html"><span class="tile-icon" aria-hidden="true">P→J</span><span><b>PDF to JPG</b><span class="tip">Every page as an image</span></span></a>
+          <a class="tool-tile" href="compress-pdf.html"><span class="tile-icon" aria-hidden="true">PDF</span><span><b>Compress PDF</b><span class="tip">Under 100, 200 or 500 KB</span></span></a>
+          <a class="tool-tile" href="merge-pdf.html"><span class="tile-icon" aria-hidden="true">MRG</span><span><b>Merge PDF</b><span class="tip">Join several PDFs</span></span></a>
+          <a class="tool-tile" href="split-pdf.html"><span class="tile-icon" aria-hidden="true">SPL</span><span><b>Split PDF</b><span class="tip">Extract pages or all</span></span></a>
+          <a class="tool-tile" href="aadhaar-pan-merger.html"><span class="tile-icon" aria-hidden="true">ID</span><span><b>Aadhaar &amp; PAN</b><span class="tip">Front and back on one page</span></span></a>
+          <a class="tool-tile" href="age-calculator.html"><span class="tile-icon" aria-hidden="true">AGE</span><span><b>Age calculator</b><span class="tip">Age as on cut-off date</span></span></a>
+          <a class="tool-tile" href="image-converter.html"><span class="tile-icon" aria-hidden="true">JPG</span><span><b>Image converter</b><span class="tip">JPG, PNG and WebP</span></span></a>
+          <a class="tool-tile" href="pdf-rotate-numbers.html"><span class="tile-icon" aria-hidden="true">ROT</span><span><b>Rotate &amp; number PDF</b><span class="tip">Fix scans, add page numbers</span></span></a>
+          <a class="tool-tile" href="qr-code-generator.html"><span class="tile-icon" aria-hidden="true">QR</span><span><b>QR code generator</b><span class="tip">PNG download, no watermark</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="exam-guides">
+      <div class="container">
+        <h2 class="section-title">Exam-wise photo &amp; signature tools</h2>
+        <p class="section-sub">
+          Pick your exam and the resizer is already set to its official pixels and KB range — photo and signature in one
+          page, plus the requirement table, upload errors and FAQs.
+        </p>
+
+        <div class="exam-grid">
+          <a class="exam-card" href="ssc-photo-signature-size.html">
+            <span class="exam-badge" aria-hidden="true">SSC</span>
+            <span><b>SSC — CGL, CHSL, MTS &amp; GD</b><span class="exam-meta">Photo 100 × 120 px · 20–50 KB · Signature 140 × 60 px · 10–20 KB</span></span>
+            <span class="exam-go" aria-hidden="true">→</span>
+          </a>
+          <a class="exam-card" href="upsc-photo-signature-size.html">
+            <span class="exam-badge" aria-hidden="true">UPSC</span>
+            <span><b>UPSC — IAS, NDA &amp; CDS</b><span class="exam-meta">Photo 350 × 350 px · 20–300 KB · Signature 350 × 350 px · 20–300 KB</span></span>
+            <span class="exam-go" aria-hidden="true">→</span>
+          </a>
+          <a class="exam-card" href="ibps-sbi-photo-signature-size.html">
+            <span class="exam-badge" aria-hidden="true">BANK</span>
+            <span><b>IBPS &amp; SBI — PO, Clerk &amp; SO</b><span class="exam-meta">Photo 200 × 230 px · 20–50 KB · Signature 140 × 60 px · 10–20 KB</span></span>
+            <span class="exam-go" aria-hidden="true">→</span>
+          </a>
+          <a class="exam-card" href="rrb-railway-photo-signature-size.html">
+            <span class="exam-badge" aria-hidden="true">RRB</span>
+            <span><b>Railway RRB — NTPC, Group D &amp; ALP</b><span class="exam-meta">Photo 320 × 240 px · 20–70 KB · Signature 160 × 80 px · 10–40 KB</span></span>
+            <span class="exam-go" aria-hidden="true">→</span>
+          </a>
+          <a class="exam-card" href="neet-photo-signature-size.html">
+            <span class="exam-badge" aria-hidden="true">NEET</span>
+            <span><b>NEET UG — NTA</b><span class="exam-meta">Photo 413 × 531 px · 10–200 KB · Signature 140 × 60 px · 4–30 KB</span></span>
+            <span class="exam-go" aria-hidden="true">→</span>
+          </a>
+          <a class="exam-card" href="cuet-photo-signature-size.html">
+            <span class="exam-badge" aria-hidden="true">CUET</span>
+            <span><b>CUET — UG &amp; PG</b><span class="exam-meta">Photo 413 × 531 px · 10–200 KB · Signature 140 × 60 px · 4–30 KB</span></span>
+            <span class="exam-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">Indian govt exam photo &amp; signature guide</h2>
+        <p class="section-sub">
+          Forms get rejected every year for the wrong dimensions or file size. Match these commonly required
+          limits before you hit submit.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Use a plain background</h3>
+            <p>A recent passport-style photo with a light, plain background and your full face visible. Signature on white paper in black or blue ink.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Crop to the exact pixels</h3>
+            <p>Most portals fix photo height and width. Crop the image on your phone before compressing so the aspect ratio matches the portal.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Set the KB limit here</h3>
+            <p>Pick 20, 50 or 100 KB — or type the exact number from your notification. The tool finds the highest quality that still fits.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Download and double-check</h3>
+            <p>Confirm the size on your phone’s file details and read the image clearly. If the portal rejects it, try a smaller KB target and re-crop.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>Common photo &amp; signature requirements (always confirm with the latest official notification)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Exam body</th>
+                <th scope="col">Photo size</th>
+                <th scope="col">Photo pixels</th>
+                <th scope="col">Signature size</th>
+                <th scope="col">Signature pixels</th>
+                <th scope="col">Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">SSC <span class="muted">(CGL / CHSL / MTS)</span></th>
+                <td>20–50 KB</td>
+                <td>100 × 120 px</td>
+                <td>10–20 KB</td>
+                <td>140 × 60 px</td>
+                <td>JPG / JPEG</td>
+              </tr>
+              <tr>
+                <th scope="row">UPSC <span class="muted">(Civil Services)</span></th>
+                <td>20–300 KB</td>
+                <td>min 350 × 350 px</td>
+                <td>20–300 KB</td>
+                <td>min 350 × 350 px</td>
+                <td>JPG / JPEG</td>
+              </tr>
+              <tr>
+                <th scope="row">IBPS / SBI <span class="muted">(PO &amp; Clerk)</span></th>
+                <td>20–50 KB</td>
+                <td>200 × 230 px</td>
+                <td>10–20 KB</td>
+                <td>140 × 60 px</td>
+                <td>JPG / JPEG</td>
+              </tr>
+              <tr>
+                <th scope="row">Railway RRB <span class="muted">(NTPC / Group D)</span></th>
+                <td>15–70 KB</td>
+                <td>320 × 240 px</td>
+                <td>10–30 KB</td>
+                <td>160 × 80 px</td>
+                <td>JPG / JPEG</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> Limits and pixel sizes change between exam cycles. SarkariHelper is an independent
+          utility and is not affiliated with any exam body — always verify the exact photo and signature rules in the
+          official notification on the exam portal before applying.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

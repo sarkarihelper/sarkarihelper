@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF to JPG Converter — Download Every Page as an Image | SarkariHelper</title>
+  <meta name="description" content="Turn every page of a PDF into a sharp JPG image, free and fully in your browser. Choose standard or high resolution, download single pages or all pages as a ZIP — no upload, no watermark.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="PDF to JPG Converter — Download Every Page as an Image | SarkariHelper">
+  <meta property="og:description" content="Turn every page of a PDF into a sharp JPG image, free and fully in your browser. Choose standard or high resolution, download single pages or all pages as a ZIP — no upload, no watermark.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html" class="is-active">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Every page · JPG · No upload</p>
+        <h1>PDF to JPG converter</h1>
+        <p>
+          Some forms accept only images — a photo field, a signature box or a “upload JPG of your certificate” box.
+          Drop a PDF here and every page is rendered into a JPG you can download one by one or all together as a ZIP.
+          The file is opened by your own browser, so nothing is uploaded.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Convert PDF pages to JPG</h2>
+            <p>One PDF · every page · nothing is uploaded, ever.</p>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+            <span class="dz-icon" aria-hidden="true">↑</span>
+            <span class="dz-title">Drag &amp; drop your PDF here</span>
+            <span class="dz-sub">or tap to browse — a marksheet, admit card or certificate PDF</span>
+            <span class="dz-cta">Choose PDF</span>
+          </label>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="pdf-file" id="pdfFile" hidden>
+            <span class="pdf-badge" aria-hidden="true">PDF</span>
+            <span class="file-info">
+              <b class="file-name" id="pdfName">document.pdf</b>
+              <span class="file-meta" id="pdfMeta"></span>
+            </span>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Image quality</h3>
+              <span class="target-live" id="scaleLive">Standard 1.5×</span>
+            </div>
+
+            <div class="segmented" id="scaleGroup" role="group" aria-label="Rendering resolution">
+              <button type="button" data-scale="1.5" class="is-active" aria-pressed="true">Standard 1.5×</button>
+              <button type="button" data-scale="2.5" aria-pressed="false">High 2.5×</button>
+            </div>
+
+            <p class="hint">
+              Standard keeps the JPG small enough for most upload fields. High renders sharper text for printing or for
+              a portal that inspects the document closely.
+            </p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="convertBtn" type="button" disabled>Convert PDF to JPG</button>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Rendering pages…</span></p>
+
+          <div class="results" id="results" hidden>
+            <p class="result-meta" id="resultMeta"></p>
+
+            <div class="pdf-grid" id="pdfGrid" aria-label="Extracted JPG pages"></div>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="zipBtn" type="button" hidden>Download all as ZIP</button>
+              <button class="btn btn-ghost" id="resetBtn" type="button">Choose another PDF</button>
+            </div>
+            <p class="hint center">Saved straight to your device — nothing was sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">When you need a PDF page as a JPG image</h2>
+        <p class="section-sub">
+          Portals are inconsistent: one field wants a PDF, the next wants a JPG under 200 KB. Converting the page
+          yourself is faster than re-scanning the document — and it keeps the original text sharp.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Photo and signature fields</h3>
+            <p>A PDF that contains your photo or signature has to become an image before a field that accepts only JPG will take it. Convert the page, then crop the exact area the form asks for.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Portals that refuse PDFs</h3>
+            <p>Many state portals and scholarship sites accept documents only as JPG or PNG. One page of a PDF becomes one JPG, so a two-page certificate gives you two images.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Sharing on WhatsApp</h3>
+            <p>Admit cards and result PDFs are often shared as screenshots. A full-page JPG is clearer than a phone screenshot and keeps the whole page inside the frame.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Then compress if needed</h3>
+            <p>High resolution produces a bigger JPG. If the field has a KB limit, run the page through the 50KB compressor afterwards instead of converting again at a lower setting.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>What each resolution is good for — a single A4 page, typical values</caption>
+            <thead>
+              <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">A4 page pixels</th>
+                <th scope="col">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Standard 1.5×</th>
+                <td>≈ 893 × 1263 px</td>
+                <td>Upload fields with a KB limit, quick sharing on WhatsApp</td>
+              </tr>
+              <tr>
+                <th scope="row">High 2.5×</th>
+                <td>≈ 1488 × 2105 px</td>
+                <td>Printing a page, reading small text, documents a portal may zoom into</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>One page at a time, or all at once</strong></p>
+          <p>
+            Each page card has its own download button, so you can take just page 2 of a marksheet. Use
+            <b>Download all as ZIP</b> when the form wants every page — the archive contains the same JPGs, numbered in
+            order.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Scanned PDF or digital PDF?</strong></p>
+          <p>
+            A scanned PDF is already an image, so the JPG will look exactly like the scan. A digital PDF is drawn by
+            pdf.js at the chosen resolution, which usually gives cleaner text than a screenshot.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> conversion keeps the document's content but not its selectable text, links or
+          signatures. SarkariHelper is an independent utility and is not affiliated with SSC, UPSC, IBPS, SBI, RRB or
+          any government body — upload only the file your official notification asks for.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script src="pdf-to-jpg.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

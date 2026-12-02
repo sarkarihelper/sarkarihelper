@@ -1,0 +1,8 @@
+# SarkariHelper — https://sarkarihelper.in
+# Every page is public. Nothing here needs a login or a paid plan.
+
+User-agent: *
+Allow: /
+
+# Search engines: keep the sitemap up to date after every new tool or guide.
+Sitemap: https://sarkarihelper.in/sitemap.xml

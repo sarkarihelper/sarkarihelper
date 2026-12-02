@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotate PDF Pages &amp; Add Page Numbers — Free, In Browser | SarkariHelper</title>
+  <meta name="description" content="Fix sideways or upside-down scans and add clean page numbers to any PDF. Rotate every page by 90°, 180° or 270° and stamp 1, 2, 3… or Page 1 of N — processed with pdf-lib inside your browser, no upload, no watermark.">
+  <meta name="theme-color" content="#0b57d0">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230b57d0'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Arial,Helvetica,sans-serif'%20font-size='27'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SarkariHelper">
+  <meta property="og:title" content="Rotate PDF Pages &amp; Add Page Numbers — Free, In Browser | SarkariHelper">
+  <meta property="og:description" content="Fix sideways or upside-down scans and add clean page numbers to any PDF. Rotate every page by 90°, 180° or 270° and stamp 1, 2, 3… or Page 1 of N — processed with pdf-lib inside your browser, no upload, no watermark.">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SarkariHelper home">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span class="brand-text">Sarkari<em>Helper</em></span>
+      </a>
+                  <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <details class="nav-drop is-section">
+          <summary>Image Tools</summary>
+          <div class="nav-menu">
+            <a href="index.html#tool">Compress to 50KB</a>
+            <a href="resize-image.html">Resize Image</a>
+            <a href="signature-resize.html">Signature Resize</a>
+            <a href="passport-photo-maker.html">Passport Photo</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>PDF &amp; ID Tools</summary>
+          <div class="nav-menu">
+            <a href="jpg-to-pdf.html">JPG to PDF</a>
+            <a href="pdf-to-jpg.html">PDF to JPG</a>
+            <a href="compress-pdf.html">Compress PDF</a>
+            <a href="merge-pdf.html">Merge PDF</a>
+            <a href="split-pdf.html">Split PDF</a>
+            <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN Merger</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right is-current">
+          <summary>More Tools</summary>
+          <div class="nav-menu">
+            <a href="age-calculator.html">Age Calculator</a>
+            <a href="image-converter.html">Image Converter</a>
+            <a href="pdf-rotate-numbers.html" class="is-active">Rotate &amp; Number PDF</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+          </div>
+        </details>
+        <details class="nav-drop is-right">
+          <summary>Exam Guides</summary>
+          <div class="nav-menu">
+            <a href="ssc-photo-signature-size.html">SSC Photo &amp; Signature</a>
+            <a href="upsc-photo-signature-size.html">UPSC Photo &amp; Signature</a>
+            <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI</a>
+            <a href="rrb-railway-photo-signature-size.html">Railway RRB</a>
+            <a href="neet-photo-signature-size.html">NEET UG</a>
+            <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+          </div>
+        </details>
+        <a href="blog.html">Guides</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Rotate pages · add page numbers</p>
+        <h1>Rotate PDF pages &amp; add page numbers</h1>
+        <p>
+          Scanned certificates often arrive sideways or upside down, and a long bundle is easier to verify when every page
+          is numbered. Upload one PDF, pick the rotation, switch on numbering if you need it, and download the corrected
+          file. The pages are rewritten with pdf-lib inside this tab — the document is never uploaded.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="card tool-card">
+          <div class="card-head">
+            <h2>Your PDF</h2>
+            <p>One file · up to 300 pages · 100 MB — nothing is uploaded, ever.</p>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden>
+            <span class="dz-icon" aria-hidden="true">↑</span>
+            <span class="dz-title">Drag &amp; drop your PDF here</span>
+            <span class="dz-sub">or tap to browse — a single .pdf file, up to 100 MB</span>
+            <span class="dz-cta">Choose PDF</span>
+          </label>
+
+          <p class="error" id="errorBox" role="alert" hidden></p>
+
+          <div class="pdf-file" id="pdfFile" hidden>
+            <span class="pdf-badge" aria-hidden="true">PDF</span>
+            <div class="file-info">
+              <b class="file-name" id="pdfName">document.pdf</b>
+              <span class="file-meta" id="pdfMeta"></span>
+            </div>
+            <button class="icon-btn is-danger" id="removeBtn" type="button" aria-label="Remove this PDF">✕</button>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Rotation</h3>
+              <span class="target-live" id="rotationLive">No rotation</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Rotation to apply to every page">
+              <button type="button" data-rot="0" class="is-active" aria-pressed="true">None</button>
+              <button type="button" data-rot="90" aria-pressed="false">90° CW</button>
+              <button type="button" data-rot="180" aria-pressed="false">180°</button>
+              <button type="button" data-rot="270" aria-pressed="false">90° CCW</button>
+            </div>
+            <p class="hint">
+              The rotation is applied to every page, which is what a sideways scan needs. Existing page rotation in the
+              file is taken into account, so 90° CW always turns the page the way you see it now.
+            </p>
+          </div>
+
+          <div class="target-block">
+            <div class="target-head">
+              <h3>Page numbers</h3>
+              <span class="target-live" id="numberLive">Off</span>
+            </div>
+
+            <div class="check-row">
+              <input id="numberToggle" type="checkbox">
+              <label for="numberToggle">
+                <b>Add page numbers to every page</b>
+                <span class="hint">A small, selectable text stamp — no image, no watermark.</span>
+              </label>
+            </div>
+
+            <div class="field-grid" id="numberOptions">
+              <div class="field">
+                <label for="positionSelect">Position</label>
+                <div class="control">
+                  <select id="positionSelect">
+                    <option value="bottom-center" selected>Bottom center</option>
+                    <option value="bottom-right">Bottom right</option>
+                    <option value="top-right">Top right</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="formatSelect">Format</label>
+                <div class="control">
+                  <select id="formatSelect">
+                    <option value="plain" selected>1, 2, 3…</option>
+                    <option value="of-n">Page 1 of N</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="hint">Numbers are placed inside the page margin at 11 pt, using the same Helvetica font a printed document uses.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="applyBtn" type="button" disabled>Apply changes</button>
+
+          <p class="status" id="status" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><span id="statusText">Working…</span></p>
+
+          <div class="results" id="results" hidden>
+            <p class="result-meta" id="resultMeta"></p>
+
+            <div class="actions">
+              <a class="btn btn-primary" id="downloadBtn" download>Download updated PDF</a>
+              <button class="btn btn-ghost" id="resetBtn" type="button">Start over</button>
+            </div>
+            <p class="hint center">Saved straight to your device — nothing was sent anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Slot: Below Tool -->
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <h2 class="section-title">Fix a scanned bundle before you upload it</h2>
+        <p class="section-sub">
+          Rotation and numbering are page-level fixes, so they survive uploads and portals that re-render the PDF. Do them
+          after merging documents and before compressing, so the numbers stay crisp.
+        </p>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Rotate the whole file, not one page</h3>
+            <p>Scanners usually turn every sheet the same way. Check the first, middle and last page in the preview of your PDF reader — if all three are sideways, one rotation fixes the file.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Number after the order is final</h3>
+            <p>Merge your marksheets first, then add numbers. If you number a file and merge it later, the second document starts again at 1 and the bundle looks broken.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Keep numbers inside the margin</h3>
+            <p>Bottom center is the safest position: printers and verification desks read it like a page footer, and it never covers a stamp or a signature at the top of the page.</p>
+          </article>
+          <article class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Compress last</h3>
+            <p>Rotation and numbering add almost nothing to the file size. Run the compressor afterwards if the portal has a KB limit, so the text stamp is rendered once and stays sharp.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="req-table">
+            <caption>Which rotation to pick for a common scan</caption>
+            <thead>
+              <tr>
+                <th scope="col">What you see</th>
+                <th scope="col">Choose</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Text reads bottom-to-top (turned left)</th>
+                <td>90° CW</td>
+                <td>Page stands upright</td>
+              </tr>
+              <tr>
+                <th scope="row">Text reads top-to-bottom (turned right)</th>
+                <td>90° CCW</td>
+                <td>Page stands upright</td>
+              </tr>
+              <tr>
+                <th scope="row">Page is upside down</th>
+                <td>180°</td>
+                <td>Page stands upright</td>
+              </tr>
+              <tr>
+                <th scope="row">Already correct, only numbers needed</th>
+                <td>None</td>
+                <td>Pages untouched, numbers added</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-blue">
+          <p><strong>Rotation is metadata, quality never changes</strong></p>
+          <p>
+            The tool sets the page rotation instead of re-rendering the scan. Text stays selectable, stamps stay sharp and
+            the file size barely moves — the same reason a rotated page in a PDF reader looks perfect at any zoom.
+          </p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Password-protected PDFs</strong></p>
+          <p>
+            A locked file has to be unlocked before it can be rewritten. Open it in your PDF reader, remove the password
+            with the owner’s permission, save a copy and upload that file here.
+          </p>
+        </div>
+
+        <p class="disclaimer">
+          <strong>Note:</strong> some portals flatten uploaded PDFs, which keeps rotation and page numbers exactly as they
+          appear here. SarkariHelper is an independent utility and is not affiliated with any exam body — always open the
+          downloaded file once before submitting it.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SarkariHelper home">
+          <span class="brand-mark" aria-hidden="true">SH</span>
+          <span class="brand-text">Sarkari<em>Helper</em></span>
+        </a>
+        <p>Free, private tools for Indian government exam applicants. Photos and documents are processed inside your browser — never on a server.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Site pages">
+        <h2>Pages</h2>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="blog.html">Guides / Blog</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Tools">
+        <h2>Tools</h2>
+        <a href="index.html#tool">Compress to 50KB</a>
+        <a href="resize-image.html">Resize image</a>
+        <a href="signature-resize.html">Signature resizer</a>
+        <a href="passport-photo-maker.html">Passport photo</a>
+        <a href="jpg-to-pdf.html">JPG to PDF</a>
+        <a href="pdf-to-jpg.html">PDF to JPG</a>
+        <a href="compress-pdf.html">Compress PDF</a>
+        <a href="merge-pdf.html">Merge PDF</a>
+        <a href="split-pdf.html">Split PDF</a>
+        <a href="aadhaar-pan-merger.html">Aadhaar &amp; PAN merger</a>
+        <a href="index.html#guide">Exam size guide</a>
+      </nav>
+
+      <nav class="footer-links" aria-label="Exam guides">
+        <h2>Exam guides</h2>
+        <a href="ssc-photo-signature-size.html">SSC CGL / CHSL / MTS</a>
+        <a href="upsc-photo-signature-size.html">UPSC IAS / NDA / CDS</a>
+        <a href="ibps-sbi-photo-signature-size.html">IBPS &amp; SBI PO / Clerk</a>
+        <a href="rrb-railway-photo-signature-size.html">Railway RRB NTPC / Group D</a>
+        <a href="neet-photo-signature-size.html">NEET UG</a>
+        <a href="cuet-photo-signature-size.html">CUET UG &amp; PG</a>
+      </nav>
+    </div>
+
+    <div class="container footer-note">
+      <p>© 2026 SarkariHelper. All file processing happens locally in your browser — zero uploads, zero watermarks.</p>
+      <p>SarkariHelper is not affiliated with SSC, UPSC, IBPS, SBI, RRB, NTA or any government body.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="pdf-rotate-numbers.js" defer></script>
+  <script src="nav.js?v=2" defer></script>
+</body>
+</html>

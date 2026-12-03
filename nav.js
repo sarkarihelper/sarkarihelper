@@ -21,21 +21,23 @@
 
   /* ---------- 5 — current page highlight ---------- */
 
-  var currentPage = (function () {
-    var path = window.location.pathname || '';
-    var file = path.substring(path.lastIndexOf('/') + 1);
-    return (file || 'index.html').toLowerCase();
-  })();
-
-  /* "resize-image.html#tool?x=1" -> "resize-image.html" */
-  function fileName(href) {
-    var file = String(href || '').split('#')[0].split('?')[0];
-    file = file.substring(file.lastIndexOf('/') + 1);
-    return (file || 'index.html').toLowerCase();
+  /* Cloudflare Pages serves /about.html as /about, and the home page as /,
+     so the URL and the nav links are compared without a trailing slash or
+     the .html extension. "resize-image.html#tool?x=1" -> "resize-image";
+     "/upsc-photo-signature-size/" -> "upsc-photo-signature-size";
+     "/" or "/index.html" -> "index". */
+  function pageKey(value) {
+    var path = String(value || '').split('#')[0].split('?')[0];
+    path = path.replace(/\/+$/, '');
+    path = path.substring(path.lastIndexOf('/') + 1);
+    path = path.replace(/\.html$/i, '');
+    return (path || 'index').toLowerCase();
   }
 
   function markActive() {
     if (!nav) return;
+
+    var currentPage = pageKey(window.location.pathname);
 
     var items = Array.prototype.slice.call(nav.children).filter(function (node) {
       return node.tagName === 'A' || node.tagName === 'DETAILS';
@@ -48,14 +50,14 @@
        the Image Tools menu also points at index.html#tool. */
     items.forEach(function (item) {
       if (activeItem || item.tagName !== 'A') return;
-      if (fileName(item.getAttribute('href')) === currentPage) activeItem = item;
+      if (pageKey(item.getAttribute('href')) === currentPage) activeItem = item;
     });
 
     /* Articles are not listed in the header; they belong to "Guides". */
-    if (!activeItem && /^blog[-.]/.test(currentPage)) {
+    if (!activeItem && /^blog-/.test(currentPage)) {
       items.forEach(function (item) {
         if (activeItem || item.tagName !== 'A') return;
-        if (fileName(item.getAttribute('href')) === 'blog.html') activeItem = item;
+        if (pageKey(item.getAttribute('href')) === 'blog') activeItem = item;
       });
     }
 
@@ -65,7 +67,7 @@
         if (activeItem || item.tagName !== 'DETAILS') return;
         var links = item.querySelectorAll('.nav-menu a');
         for (var i = 0; i < links.length; i += 1) {
-          if (fileName(links[i].getAttribute('href')) === currentPage) {
+          if (pageKey(links[i].getAttribute('href')) === currentPage) {
             activeItem = item;
             return;
           }
@@ -102,7 +104,7 @@
     nav.querySelectorAll('.nav-menu a').forEach(function (link) {
       link.classList.remove('is-active');
       link.removeAttribute('aria-current');
-      if (fileName(link.getAttribute('href')) === currentPage) {
+      if (pageKey(link.getAttribute('href')) === currentPage) {
         link.classList.add('is-active');
         link.setAttribute('aria-current', 'page');
       }
